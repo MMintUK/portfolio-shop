@@ -1,0 +1,919 @@
+---
+permalink: /services/
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services — MMINT</title>
+  <meta name="description" content="Branding, web design and AI-powered automation from MMINT. Based in London, working internationally.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@300;400;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
+  <style>
+    /* ══════════════════════════════════════
+       MMINT SERVICES — BRUTALIST LANDING
+       Red / Black / White colour blocks
+       Archivo Black headlines
+       Overpass Mono body
+       ══════════════════════════════════════ */
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #cc0000;
+      --red-dark: #a00000;
+      --black: #000000;
+      --off-black: #0a0a0a;
+      --white: #ffffff;
+      --grey-100: #f5f5f5;
+      --grey-400: #999999;
+      --grey-600: #666666;
+      --grey-800: #333333;
+      --green-wa: #25D366;
+      --radius: 14px;
+      --font-display: 'Archivo Black', 'Impact', 'Arial Black', sans-serif;
+      --font-body: 'Overpass Mono', 'Courier New', Courier, monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      font-family: var(--font-body);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s ease, border-bottom-color 0.4s ease, backdrop-filter 0.4s ease;
+    }
+
+    .nav-scrolled {
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .nav-logo span {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 3px;
+    }
+
+    .nav-cta {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--green-wa);
+      padding: 10px 20px;
+      border-radius: 3px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: #1da851; }
+    .nav-cta-mobile { display: none; }
+
+    /* ══════════════════════════════════════
+       SECTION: HERO — RED BLOCK
+       ══════════════════════════════════════ */
+    .hero {
+      background: var(--red);
+      padding: 120px 48px 64px;
+      min-height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .hero-spacer {
+      min-height: 100vh;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .services, .stats, .footer {
+      position: relative;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      max-width: 50%;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.5vw, 100px);
+      font-weight: 400;
+      line-height: 0.88;
+      letter-spacing: -4px;
+      text-transform: uppercase;
+      color: var(--white);
+      max-width: 1100px;
+      margin-bottom: 40px;
+    }
+
+    .hero-body {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.8;
+      max-width: 580px;
+      opacity: 0.85;
+    }
+
+    .hero-body strong {
+      color: var(--white);
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    /* ── HERO QUICK CONTACT (revealed on 2nd visit) ── */
+    .hero-cta-row {
+      display: none;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    /* ── COMPUTER MOCKUP ──
+       Absolutely positioned so it decouples from text flow.
+       Scales with viewport width (vw) but caps at large screens.
+       As viewport narrows the text naturally overlaps it (slides under). */
+    .hero-mockup-wrap {
+      position: absolute;
+      right: 40px;
+      bottom: 212px;
+      width: 56vw;
+      max-width: 960px;
+      z-index: 1;
+    }
+
+    .computer-mockup {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 818 / 474;
+      isolation: isolate;
+    }
+
+    /* Screen area within the 818×474 mockup canvas.
+       Inset slightly from the transparent cutout to prevent red bleed at edges. */
+    .screen-layer {
+      position: absolute;
+      left: 11.8%;
+      top: 5.2%;
+      width: 77.0%;
+      height: 83.0%;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #111;
+      z-index: 1;
+    }
+
+    .screen-layer video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #111;
+    }
+
+    /* Screen glare: white diagonal gradient, top-left → transparent bottom-right,
+       mimicking a Photoshop Lighten blend layer at ~40% white */
+    .screen-layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 40%, transparent 70%);
+      mix-blend-mode: screen;
+      opacity: 1;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Computer bezel/frame with transparent screen cutout */
+    .computer-frame-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      display: block;
+      z-index: 3;
+    }
+
+    /* ══════════════════════════════════════
+       SECTION: SERVICES — BLACK BLOCK
+       ══════════════════════════════════════ */
+    .services {
+      background: var(--black);
+      padding: 80px 32px;
+    }
+
+    .services-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .services-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 7vw, 64px);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 48px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.03);
+      padding: 36px 32px;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+
+    .service-card:hover {
+      background: rgba(255,255,255,0.06);
+    }
+
+    .service-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .service-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--grey-400);
+      line-height: 1.7;
+    }
+
+    .service-card .accent-bar {
+      width: 40px;
+      height: 4px;
+      background: var(--red);
+      margin-bottom: 16px;
+      border-radius: 2px;
+    }
+
+    /* ══════════════════════════════════════
+       SECTION: STATS — RED BLOCK
+       ══════════════════════════════════════ */
+    .stats {
+      background: var(--red);
+      padding: 140px 32px;
+    }
+
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .stats-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 48px;
+    }
+
+    .stat {
+      flex: 1;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 8vw, 80px);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -3px;
+    }
+
+    .stat-text {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ══════════════════════════════════════
+       SECTION: WORK — BLACK BLOCK
+       Masonry portfolio grid
+       ══════════════════════════════════════ */
+    /* ══════════════════════════════════════
+       SECTION: IMAGE GRID — FULL WIDTH
+       ══════════════════════════════════════ */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 25vw;
+      gap: 0;
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    .img-grid-item {
+      overflow: hidden;
+      background: var(--black);
+      position: relative;
+    }
+
+    .img-grid-item img,
+    .img-grid-item video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-grid-item--tall {
+      aspect-ratio: unset;
+      grid-row: span 2;
+    }
+
+    /* ══════════════════════════════════════
+       SECTION: CTA — BLACK BLOCK
+       ══════════════════════════════════════ */
+    .cta {
+      background: #000;
+      padding: 72px 32px;
+    }
+
+    .cta-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-text {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .cta-bold {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 36px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      text-decoration: none;
+      border-radius: 3px;
+      text-align: center;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-red { background: var(--red); color: var(--white); }
+    .btn-white { background: var(--white); color: var(--black); }
+    .btn-wa { background: var(--green-wa); color: var(--white); }
+    .btn-black { background: var(--black); color: var(--white); }
+
+    /* ══════════════════════════════════════
+       FOOTER — BLACK BLOCK
+       ══════════════════════════════════════ */
+    .footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 32px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer p {
+      font-size: 11px;
+      color: var(--grey-600);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      color: var(--grey-600);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--red); }
+
+    /* ══════════════════════════════════════
+       ANIMATIONS
+       ══════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      transform: translateY(24px);
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero load animation */
+    .hero-headline {
+      opacity: 0;
+      animation: fadeUp 0.8s ease-out 0.1s forwards;
+    }
+
+    .hero-body {
+      opacity: 0;
+      animation: fadeUp 0.6s ease-out 0.4s forwards;
+    }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+       ══════════════════════════════════════ */
+
+    /* Ultra-wide: let headline and mockup scale beyond their 1920px caps */
+    @media (min-width: 1921px) {
+      .hero-headline {
+        font-size: 5.5vw;
+      }
+      .hero-mockup-wrap {
+        max-width: 1600px;
+      }
+    }
+
+    @media (min-width: 1920px) {
+      .img-grid {
+        grid-template-columns: repeat(5, 1fr);
+        grid-auto-rows: 20vw;
+      }
+      .img-grid-item:nth-last-child(-n+2) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      /* Switch to stacked layout: text full width, mockup below in normal flow */
+      .hero {
+        --hero-pad-x: clamp(16px, 3vw, 48px);
+        position: relative;
+        padding: clamp(90px, 6vw + 50px, 120px) var(--hero-pad-x) clamp(24px, 4vw, 40px);
+        min-height: 100svh;
+        overflow: hidden;
+        justify-content: flex-start;
+      }
+      .nav-cta-desktop { display: none; }
+      .nav-cta-mobile { display: inline-block; }
+      .hero-spacer { display: none; }
+      /* Red body bg fills the gap between hero and services created by parallax translateY */
+      body { background: var(--red); }
+      .hero-text {
+        max-width: 100%;
+        padding-bottom: clamp(32px, 4vw, 64px);
+      }
+      .hero-headline {
+        font-size: clamp(50px, 8vw, 110px);
+        letter-spacing: -3px;
+      }
+      .hero-body {
+        max-width: 100%;
+      }
+      .hero-mockup-wrap {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        top: auto;
+        transform: none;
+        max-width: none;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        margin-top: auto;
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-row { gap: 32px; }
+      .img-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 50vw; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-headline { font-size: clamp(46px, 9vw, 80px); letter-spacing: -2px; }
+      .hero-body { font-size: 15px; }
+      .hero-mockup-wrap { padding-bottom: 32px; }
+      .hero { min-height: 100svh; }
+      .services { padding: 60px 16px; }
+      .stats { padding: 100px 16px; }
+      .stats-row { flex-direction: column; gap: 28px; }
+      .img-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 50vw; }
+      .cta { padding: 56px 16px; }
+      .cta-row { flex-direction: column; }
+      .btn { width: 100%; }
+      .nav { padding: 14px 16px; }
+      .service-card { padding: 28px 20px; }
+      .footer { padding: 24px 16px; }
+    }
+
+    /* ── SECOND VISIT: --red becomes #ffdc4b (yellow), dark text on yellow ── */
+    .second-visit .hero-headline { color: var(--black); }
+    .second-visit .hero-body { color: var(--black); opacity: 1; }
+    .second-visit .hero-body strong { color: var(--black); }
+    .second-visit .hero-cta-row { display: flex; }
+    .second-visit .stats-label { color: rgba(0,0,0,0.5); }
+    .second-visit .stat-num { color: var(--black); }
+    .second-visit .stat-text { color: rgba(0,0,0,0.6); }
+  </style>
+</head>
+
+<body>
+  <script>(function(){var k='mmint_sv';if(localStorage.getItem(k)){document.documentElement.style.setProperty('--red','#ffdc4b');document.documentElement.classList.add('second-visit');}else{localStorage.setItem(k,'1');}})()</script>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="nav">
+    <a href="https://mmint.uk" class="nav-logo">
+      <img src="/assets/icons/favicon.png" alt="MMINT">
+      <span>MMINT.UK</span>
+    </a>
+    <a href="mailto:info@mmint.uk?subject=Hi%20Rob%20Re%3A%20Design%20Enquiry" class="nav-cta nav-cta-desktop">Let's Talk</a>
+    <a href="https://wa.me/447565208721?text=Hi%20Rob%2C%20I%20saw%20your%20MMINT%20services%20page%20%E2%80%94%20let%27s%20chat." class="nav-cta nav-cta-mobile">Let's Talk</a>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════
+       HERO — RED
+       ═══════════════════════════════════════ -->
+  <section class="hero">
+
+    <!-- Left: text (z-index above mockup) -->
+    <div class="hero-text">
+      <h1 class="hero-headline">You clicked.<br>Good.<br>Here's what<br>happens<br>next.</h1>
+      <p class="hero-body">
+        You've seen the pitch. Now here's the proof. I'm Rob — I run MMINT, a one-person studio that pairs <strong>proper design</strong> with AI systems that actually do something useful. Scroll down, look at the work, and if it clicks, let's talk.
+      </p>
+      <div class="hero-cta-row" id="hero-cta-row">
+        <a href="mailto:info@mmint.uk?subject=Hi%20Rob%20Re%3A%20Design%20Enquiry" class="btn btn-black">Get in Touch</a>
+        <a href="https://wa.me/447565208721?text=Hi%20Rob%2C%20I%20saw%20your%20MMINT%20services%20page%20%E2%80%94%20let%27s%20chat." class="btn btn-wa">WhatsApp Me</a>
+      </div>
+    </div>
+
+    <!-- Right: computer mockup with video screen -->
+    <div class="hero-mockup-wrap">
+      <div class="computer-mockup">
+
+        <!-- Video plays in the screen area behind the frame -->
+        <!-- Screen glare gradient is applied via ::after pseudo-element in CSS -->
+        <div class="screen-layer">
+          <video src="/assets/uploads/services/services_video_new_opti.mp4"
+                 autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+        </div>
+
+        <!-- Computer frame: bezel + body with transparent screen cutout -->
+        <img class="computer-frame-img"
+             src="/assets/uploads/services/computer_frame_overlay.png"
+             alt="Computer screen showing Spirals 01 artwork">
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Spacer to hold layout space for the fixed hero -->
+  <div class="hero-spacer"></div>
+
+
+  <!-- ═══════════════════════════════════════
+       SERVICES — BLACK
+       ═══════════════════════════════════════ -->
+  <section class="services">
+    <div class="services-inner">
+      <h2 class="services-title fade-in">Things<br>I do very well.</h2>
+
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="accent-bar"></div>
+          <div class="service-num">01</div>
+          <div class="service-name">Visual Identity</div>
+          <div class="service-desc">Logo systems, colour palettes, typography and brand guidelines. The foundation everything else builds on.</div>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="accent-bar"></div>
+          <div class="service-num">02</div>
+          <div class="service-name">Web Design &amp; Build</div>
+          <div class="service-desc">Fast, responsive sites that convert. Not templates with your logo slapped on — proper builds on modern architecture.</div>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="accent-bar"></div>
+          <div class="service-num">03</div>
+          <div class="service-name">Print &amp; Creative Direction</div>
+          <div class="service-desc">Silkscreen, packaging, murals, installations. Art direction for campaigns that exist in the real world, not just on screens.</div>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="accent-bar"></div>
+          <div class="service-num">04</div>
+          <div class="service-name">AI-Powered Automation</div>
+          <div class="service-desc">Customisable tools built around how you actually work — content generation, business monitoring, workflow automation, reporting. Your operation, running smarter.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       STATS — RED
+       ═══════════════════════════════════════ -->
+  <section class="stats">
+    <div class="stats-inner">
+      <p class="stats-label">What this looks like in practice</p>
+      <div class="stats-row">
+        <div class="stat fade-in">
+          <div class="stat-num" data-count-from="0" data-count-to="24" data-count-slash data-count-from2="0" data-count-to2="7">24/7</div>
+          <div class="stat-text">Your business monitored and automated, around the clock</div>
+        </div>
+        <div class="stat fade-in">
+          <div class="stat-num" data-count-from="24" data-count-to="0">0</div>
+          <div class="stat-text">Hours of your time wasted on repetitive tasks</div>
+        </div>
+        <div class="stat fade-in">
+          <div class="stat-num" data-count-from="100" data-count-to="1">1</div>
+          <div class="stat-text">Brand that actually looks like it gives a damn</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       IMAGE GRID — FULL WIDTH
+       ═══════════════════════════════════════ -->
+  <section class="img-grid">
+
+    {% for item in servicegrid %}
+    <div class="img-grid-item{% if item.isTall %} img-grid-item--tall{% endif %}">
+      {% if item.isVideo %}
+        <video src="/assets/uploads/services/{{ item.file }}"
+               autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+      {% else %}
+        <img src="/assets/uploads/services/{{ item.file }}" alt="{{ item.alt }}">
+      {% endif %}
+    </div>
+    {% endfor %}
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       CTA — WHITE
+       ═══════════════════════════════════════ -->
+  <section class="cta">
+    <div class="cta-inner">
+      <p class="cta-text">You've read the email. You've seen the work. You already know whether this is the kind of thing your business needs — the only question left is how quickly you want to move on it.</p>
+      <p class="cta-bold">15 minutes. No pitch deck. Just a straight conversation about what's possible.</p>
+      <div class="cta-row">
+        <a href="mailto:info@mmint.uk" class="btn btn-white">Get in Touch</a>
+        <a href="https://wa.me/447565208721?text=Hi%20Rob%2C%20I%20saw%20your%20services%20page%20%E2%80%94%20let%27s%20chat." class="btn btn-wa">WhatsApp Me</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>&copy; 2025 MMINT. London, UK.</p>
+      <div class="footer-links">
+        <a href="https://mmint.uk">Portfolio</a>
+        <a href="https://mmint.uk/shop/">Shop</a>
+        <a href="https://instagram.com/mmint.uk">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══ SCRIPTS ═══ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* Second visit: update hero headline and body copy */
+      if (document.documentElement.classList.contains('second-visit')) {
+        const hl = document.querySelector('.hero-headline');
+        if (hl) hl.innerHTML = 'You came back.<br>Let’s skip<br>the scrolling.';
+        const hb = document.querySelector('.hero-body');
+        if (hb) hb.textContent = 'You’ve already seen the work. You already know if this is a fit. The only thing left is a conversation.';
+      }
+
+      /* Fade-in observer */
+      const els = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('visible'), i * 60);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(el => observer.observe(el));
+
+      /* Nav: transparent on hero, solid on scroll */
+      const nav = document.querySelector('.nav');
+      const hero = document.querySelector('.hero');
+      const heroSpacer = document.querySelector('.hero-spacer');
+      if (nav && hero) {
+        const isWide = window.matchMedia('(min-width: 1201px)').matches;
+        const navTarget = (isWide && heroSpacer) ? heroSpacer : hero;
+        const navObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            nav.classList.toggle('nav-scrolled', !entry.isIntersecting);
+          });
+        }, { threshold: 0, rootMargin: '-60px 0px 0px 0px' });
+        navObs.observe(navTarget);
+      }
+
+      /* Parallax: hero + sections on wide screens */
+      if (hero && heroSpacer && window.matchMedia('(min-width: 1201px)').matches) {
+        const parallaxSections = document.querySelectorAll('.services');
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(() => {
+              const scrollY = window.scrollY;
+              const heroH = hero.offsetHeight;
+              if (scrollY < heroH * 1.5) {
+                hero.style.transform = 'translateY(-' + (scrollY * 0.35) + 'px)';
+              }
+              /* Section parallax: scale in as user scrolls past hero so sections
+                 don't shift upward and cover the hero at scrollY=0 */
+              const heroScrollProgress = Math.max(0, Math.min(1, scrollY / heroH));
+              const viewportMid = scrollY + window.innerHeight / 2;
+              parallaxSections.forEach(section => {
+                const top = section.getBoundingClientRect().top + scrollY;
+                const sectionMid = top + section.offsetHeight / 2;
+                const offset = (viewportMid - sectionMid) * 0.08 * heroScrollProgress;
+                section.style.transform = 'translateY(' + offset + 'px)';
+              });
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+
+      /* Stat counter animation — fires once when stats section enters view */
+      const statsSection = document.querySelector('.stats');
+      const statNums = document.querySelectorAll('.stat-num[data-count-to]');
+      if (statsSection && statNums.length) {
+        let statsAnimated = false;
+        const statsObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !statsAnimated) {
+              statsAnimated = true;
+              statNums.forEach((el, idx) => {
+                const from = parseInt(el.dataset.countFrom, 10);
+                const to = parseInt(el.dataset.countTo, 10);
+                const isSlash = 'countSlash' in el.dataset;
+                const from2 = isSlash ? parseInt(el.dataset.countFrom2, 10) : 0;
+                const to2 = isSlash ? parseInt(el.dataset.countTo2, 10) : 0;
+                const duration = 1400;
+                setTimeout(() => {
+                  const startTime = performance.now();
+                  function tick(now) {
+                    const t = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    const val = Math.round(from + (to - from) * eased);
+                    el.textContent = isSlash
+                      ? val + '/' + Math.round(from2 + (to2 - from2) * eased)
+                      : String(val);
+                    if (t < 1) requestAnimationFrame(tick);
+                    else el.textContent = isSlash ? to + '/' + to2 : String(to);
+                  }
+                  requestAnimationFrame(tick);
+                }, idx * 120);
+              });
+              statsObs.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        statsObs.observe(statsSection);
+      }
+
+      /* Mobile parallax disabled: applying transform to a hero containing a <video>
+         causes iOS Safari to black out the video on scroll. Skip on mobile. */
+    });
+  </script>
+
+  {# Analytics script #}
+  {% if settings.metadata.site_ga4_id %}
+    {% include "components/analytics.njk" %}
+  {% endif %}
+
+</body>
+</html>

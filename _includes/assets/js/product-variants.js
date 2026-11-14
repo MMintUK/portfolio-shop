@@ -511,6 +511,7 @@ class ProductVariants {
     const variantDisplay = this.getVariantDisplayName(variants);
     
     const product = {
+      productId: button.dataset.productId,
       id: button.dataset.productId + (variantDisplay ? `-${Object.values(variants).map(v => v.value || v).join('-')}` : ''),
       name: button.dataset.productName + (variantDisplay ? ` (${variantDisplay})` : ''),
       price: this.calculateTotalPrice(variants),

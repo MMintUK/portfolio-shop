@@ -1,0 +1,60 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ settings.metadata.site_title }}
+
+> {{ settings.metadata.seo.site_description or settings.metadata.site_description }}
+
+MMINT.UK is the portfolio and online shop of Robert Green, a visual artist specialising in paintings, prints, murals, and mixed-media artwork. Based in London, UK, with extensive international exhibition history across Seoul, Sydney, Brighton, and beyond.
+
+## Site Sections
+
+- Home: {{ settings.metadata.site_url }}
+- Shop: {{ settings.metadata.site_url }}shop/
+- Services: {{ settings.metadata.site_url }}services/
+
+## Artist Profile
+
+- Name: Robert Green
+- Brand: MMINT / MMINT.UK
+- Specialties: Paintings, Prints, Murals, Mixed-Media Art, Spraypaint on Canvas, Silkscreen Prints, UV/Neon Art
+- Based in: London, UK
+- Contact: {{ settings.metadata.site_email }}
+- Instagram: {{ settings.metadata.site_social_url }}
+- Website: {{ settings.metadata.site_url }}
+
+## Products Available for Purchase
+{% for product in collections.products %}
+- {{ product.data.title }} (£{{ product.data.price }}) — {{ settings.metadata.site_url }}{{ product.url | replace("/", "", 1) }}
+  {{ product.data.description | striptags | truncate(200) if product.data.description }}
+{%- endfor %}
+
+## Portfolio Projects
+{% for project in collections.projects %}{% if not project.data.draft %}
+- {{ project.data.title }} — {{ settings.metadata.site_url }}{{ project.url | replace("/", "", 1) }}
+{%- endif %}{% endfor %}
+
+## Exhibition History
+
+- MMMRecords Exhibition | Seoul | 2021
+- Hannam Art Gallery | Seoul | 2020
+- Yelsultong Art Festival | Seoul | 2019
+- Yongsan-Gu Intl Artists Exhibition | Seoul | 2019
+- Nike Festival | Seoul | 2019
+- NIKE AIRMAX | Seoul | 2018
+- Yongsan-Gu Intl Artists Exhibition | Seoul | 2018
+- SALT Exhibition | Seoul | 2018
+- Hoban Gallery Exhibition | Daegu | 2017
+- House Of VANS | Seoul | 2016
+- Dongdaemon Design Plaza | Seoul | 2015
+- Korea National Gallery Exhibition | Seoul | 2014
+- Seoul Fashion Week | Seoul | 2014
+- Esher Fine Art Gallery Exhibition | London | 2013
+- Esher Fine Art Gallery Exhibition | London | 2010
+- Newtown Art Markets | Sydney | 2009–2013
+- Artists Open Houses | Brighton | 2007
+
+## Topics & Keywords
+
+Visual artist, contemporary art, mural artist, spraypaint paintings, silkscreen prints, neon art, UV reactive art, limited edition prints, art prints for sale, original paintings for sale, London artist, international exhibitions, mixed media art, canvas scroll paintings, Aztec mythology art, pop art, urban art

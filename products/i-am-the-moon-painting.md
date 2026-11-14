@@ -1,15 +1,20 @@
 ---
+# Generated from the admin (admin.mmint.uk). Edit it there: this file is replaced on every build.
 draft: false
-title: "I AM THE MOON - Original Painting"
-description: |
-  Original mixed media painting created for the 'Decked Out' Exhibition in Seoul. A powerful piece exploring lunar symbolism and personal identity. This artwork has been sold.
+title: I AM THE MOON - Original Painting
+description: Original mixed media painting created for the 'Decked Out' Exhibition in Seoul. A powerful piece exploring lunar symbolism and personal identity. This artwork has been sold.
 price: 1000
-sku: "I-AM-THE-MOON-PAINTING"
-stripeProductId: "prod_painting_moon"
+basePrice: 1000
+sku: I-AM-THE-MOON-PAINTING
 inStock: false
 inventory: 0
+edition: original
 featured: true
-category: "paintings"
+position: 11
+category: paintings
+fulfilment: studio
+shipping: uk-and-international
+ukOnly: false
 images:
   - src: /assets/uploads/Iam_The_Moon_Rob_Green_Wyllie_1800.jpg
     caption: I AM THE MOON Original Painting
@@ -19,23 +24,14 @@ images:
     caption: I AM THE MOON Close-up Detail
 additionalImages:
   - src: /assets/uploads/Iam_The_Moon_Rob_Green_Wyllie_1800.jpg
-    caption: I AM THE MOON Original Painting  
+    caption: I AM THE MOON Original Painting
 dimensions:
-  width: "90cm"
-  height: "120cm"
-  material: "Mixed media on canvas"
-  finish: "Varnished"
-date: 2024-01-21T10:00:00.000Z
-position: 11
+  width: 90cm
+  height: 120cm
+  material: Mixed media on canvas
+  finish: Varnished
+date: '2024-01-21T10:00:00.000Z'
 layout: layouts/product.njk
 permalink: /shop/i-am-the-moon-painting/
 ---
-
-This powerful original painting was created for the 'Decked Out' Exhibition in Noksapyeong, Seoul. The piece explores themes of lunar symbolism and personal identity through mixed media techniques.
-
-**Artwork Details:**
-- Original mixed media painting
-- Created for gallery exhibition
-- Mixed media on canvas
-- Signed and authenticated by the artist
-- **SOLD** - No longer available
+<p>This powerful original painting was created for the 'Decked Out' Exhibition in Noksapyeong, Seoul. The piece explores themes of lunar symbolism and personal identity through mixed media techniques.</p><p><strong>Artwork Details:</strong></p><ul><li>Original mixed media painting</li><li>Created for gallery exhibition</li><li>Mixed media on canvas</li><li>Signed and authenticated by the artist</li><li><strong>SOLD</strong> - No longer available</li></ul>

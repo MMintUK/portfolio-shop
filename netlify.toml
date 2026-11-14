@@ -45,9 +45,10 @@ package = "netlify-plugin-11ty"
 
   [plugins.inputs.policies]
     defaultSrc = "'self'"
-    scriptSrc = "'self' www.google-analytics.com www.googletagmanager.com js.stripe.com"
+    scriptSrc = "'self' www.google-analytics.com www.googletagmanager.com js.stripe.com tracker.metricool.com"
+    styleSrc = "'self' fonts.googleapis.com"
     fontSrc = "'self' data: fonts.gstatic.com"
     imgSrc = "'self' www.google-analytics.com"
-    connectSrc = "'self' www.google-analytics.com identity.tinajs.io content.tinajs.io api.stripe.com checkout.stripe.com"
+    connectSrc = "'self' www.google-analytics.com identity.tinajs.io content.tinajs.io api.stripe.com checkout.stripe.com tracker.metricool.com"
     frameAncestors = "'none'"
     frameSrc = "js.stripe.com checkout.stripe.com"

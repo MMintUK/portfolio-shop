@@ -56,6 +56,7 @@ class ShoppingCart {
     }
     
     const product = {
+      productId: button.dataset.productId,
       id: button.dataset.productId,
       name: button.dataset.productName,
       price: parseFloat(button.dataset.productPrice),

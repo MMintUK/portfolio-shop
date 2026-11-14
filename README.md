@@ -1,16 +1,13 @@
 npm run build
+netlify build
 
 npm run serve
 
-git add . && git commit -m "update" && git push origin main
+FOR DEPLOYS:
+netlify deploy --prod --dir=_site
 
-Only use netlify deploy --prod --dir=_site if you have:
 
-Large files excluded from git (>100MB)
-Need to bypass the GitHub build for some reason
-Select the first option that's already highlighted: Use current git remote origin
 
-A spiral born from nature's hidden code: the golden angle of 137.5° that governs sunflower seeds, galaxy arms, and seashell curves. This pattern reveals that from the smallest bloom to the farthest star, the universe breathes in spirals—an ancient geometry woven into the fabric of existence itself.
 
 [![Halide](screenshot.jpg?raw=true "Halide in dark mode")](https://halide.netlify.app)
 

@@ -1,0 +1,217 @@
+{# JSON-LD Structured Data for GEO (Generative Engine Optimization) #}
+
+{# === SITE-WIDE: Person + Organization === #}
+<script type="application/ld+json" data-helmet>
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ settings.metadata.site_url }}#artist",
+  "name": "Robert Green",
+  "alternateName": "MMINT",
+  "url": "{{ settings.metadata.site_url }}",
+  "email": "{{ settings.metadata.site_email }}",
+  "image": "{{ settings.metadata.site_url }}favicon-512.png",
+  "description": "Visual artist specialising in paintings, prints, murals, and mixed-media artwork. Based in London, UK, with international exhibition history across Seoul, Sydney, and beyond.",
+  "jobTitle": "Visual Artist",
+  "knowsAbout": ["Painting", "Mural Art", "Silkscreen Printing", "Spraypaint Art", "Mixed Media", "UV Reactive Art", "Neon Art", "Contemporary Art"],
+  "sameAs": [
+    "{{ settings.metadata.site_social_url }}"
+  ]
+}
+</script>
+
+{# === HOME PAGE === #}
+{% if page.url == "/" %}
+<script type="application/ld+json" data-helmet>
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ settings.metadata.seo.site_title or settings.metadata.site_title }}",
+  "url": "{{ settings.metadata.site_url }}",
+  "description": "{{ settings.metadata.seo.site_description or settings.metadata.site_description | striptags }}",
+  "author": {
+    "@id": "{{ settings.metadata.site_url }}#artist"
+  },
+  "publisher": {
+    "@id": "{{ settings.metadata.site_url }}#artist"
+  }
+}
+</script>
+
+<script type="application/ld+json" data-helmet>
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Portfolio — {{ settings.metadata.site_title }}",
+  "description": "Art portfolio of Robert Green (MMINT) featuring paintings, prints, murals, and mixed-media artwork",
+  "numberOfItems": {{ collections.projects | length }},
+  "itemListElement": [
+    {% set projectList = collections.projects | limit(settings.theme.theme_features.item_output_limit or 48) %}
+    {% for project in projectList %}{% if not project.data.draft %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "url": "{{ settings.metadata.site_url }}{{ project.url | replace("/", "", 1) }}",
+      "name": "{{ project.data.title }}"
+    }{% if not loop.last %},{% endif %}
+    {% endif %}{% endfor %}
+  ]
+}
+</script>
+{% endif %}
+
+{# === PROJECT PAGES === #}
+{% if section == "project" %}
+<script type="application/ld+json" data-helmet>
+{
+  "@context": "https://schema.org",
+  "@type": "VisualArtwork",
+  "name": "{{ title }}",
+  "url": "{{ settings.metadata.site_url }}{{ page.url | replace("/", "", 1) }}",
+  "description": "{{ description | striptags | truncate(300) if description else title + ' — artwork by Robert Green (MMINT)' }}",
+  "creator": {
+    "@id": "{{ settings.metadata.site_url }}#artist"
+  },
+  "artist": {
+    "@id": "{{ settings.metadata.site_url }}#artist"
+  },
+  {% if year %}
+  "dateCreated": "{{ year }}",
+  {% endif %}
+  {% if images and images[0] %}
+  "image": "{{ settings.metadata.site_url }}{{ images[0].src | replace("/", "", 1) }}",
+  {% endif %}
+  "artMedium": "Mixed Media",
+  "artform": "Painting"
+}
+</script>
+
+<script type="application/ld+json" data-helmet>
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ settings.metadata.site_url }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ title }}",
+      "item": "{{ settings.metadata.site_url }}{{ page.url | replace("/", "", 1) }}"
+    }
+  ]
+}
+</script>
+{% endif %}
+
+{# === PRODUCT PAGES === #}
+{% if layout == "layouts/product.njk" %}
+<script type="application/ld+json" data-helmet>
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ title }}",
+  "url": "{{ settings.metadata.site_url }}{{ page.url | replace("/", "", 1) }}",
+  "description": "{{ description | striptags | truncate(300) if description else title + ' — available from MMINT shop' }}",
+  {% if images and images[0] %}
+  "image": "{{ settings.metadata.site_url }}{{ images[0].src | replace("/", "", 1) }}",
+  {% endif %}
+  {% if sku %}
+  "sku": "{{ sku }}",
+  {% endif %}
+  "brand": {
+    "@type": "Brand",
+    "name": "MMINT"
+  },
+  "creator": {
+    "@id": "{{ settings.metadata.site_url }}#artist"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "{{ price }}",
+    "priceCurrency": "GBP",
+    "url": "{{ settings.metadata.site_url }}{{ page.url | replace("/", "", 1) }}",
+    "availability": "{% if inStock != false and inventory != 0 %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+    "seller": {
+      "@id": "{{ settings.metadata.site_url }}#artist"
+    }
+  },
+  "category": "{{ category or 'Art' }}"
+}
+</script>
+
+<script type="application/ld+json" data-helmet>
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ settings.metadata.site_url }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Shop",
+      "item": "{{ settings.metadata.site_url }}shop/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "{{ title }}",
+      "item": "{{ settings.metadata.site_url }}{{ page.url | replace("/", "", 1) }}"
+    }
+  ]
+}
+</script>
+{% endif %}
+
+{# === SHOP PAGE === #}
+{% if section == "shop" %}
+<script type="application/ld+json" data-helmet>
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Shop — {{ settings.metadata.site_title }}",
+  "description": "Original art prints, paintings, and merchandise by Robert Green (MMINT). Limited edition artwork available for purchase.",
+  "numberOfItems": {{ collections.products | length }},
+  "itemListElement": [
+    {% for product in collections.products %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "url": "{{ settings.metadata.site_url }}{{ product.url | replace("/", "", 1) }}",
+      "name": "{{ product.data.title }}"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+<script type="application/ld+json" data-helmet>
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ settings.metadata.site_url }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Shop",
+      "item": "{{ settings.metadata.site_url }}shop/"
+    }
+  ]
+}
+</script>
+{% endif %}

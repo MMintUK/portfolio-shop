@@ -13,3 +13,8 @@ node_modules
 *.mov
 *.avi
 *.webm
+
+# Local-only: admin deploy bundle, old build folders, backups
+.cms-deploy/
+_site.old-*/
+*.bak

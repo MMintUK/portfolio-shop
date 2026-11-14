@@ -238,3 +238,6 @@ layout: layouts/base.njk
 {% endfor %}
 {% set productList = relatedProducts | reverse | limit(8) %}
 {% include "components/productList.njk" %}
+
+{# Appended to <head> during build #}
+{% include "components/opengraph.njk" %}

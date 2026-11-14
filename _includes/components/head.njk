@@ -6,6 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="{{ settings.theme.theme_colors.background }}">
+
+  {# GEO: LLMs.txt discovery for AI models #}
+  <link rel="author" type="text/plain" href="/llms.txt">
+
+  {# GEO: Additional semantic meta tags for AI discoverability #}
+  <meta name="author" content="Robert Green — MMINT">
+  <meta name="keywords" content="artist, visual artist, mural artist, prints, paintings, art prints for sale, original paintings, limited edition prints, spraypaint art, silkscreen prints, contemporary art, London artist, MMINT, Robert Green">
+  <meta name="subject" content="Visual Art — Paintings, Prints, Murals by Robert Green (MMINT)">
   
   {# Stripe publishable key for client-side integration #}
   <meta name="stripe-publishable-key" content="{{ env.STRIPE_PUBLISHABLE_KEY or 'pk_test_add_your_key_here' }}">
@@ -69,15 +77,5 @@
     {{ css | cssmin | safe }}
   </style>
 
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0TXN4M3QXN"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-    dataLayer.push(arguments);
-  }
-  gtag("js", new Date());
-  gtag("config", "G-0TXN4M3QXN");
-  </script>
 
 </head>

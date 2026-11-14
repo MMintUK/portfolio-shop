@@ -48,7 +48,18 @@
 							{% endif %}
 						{% endif %}
 
-						{% if hasVideo and videoSrc %}
+						{% if project.data.thumbnail %}
+							{# Moving preview made by the admin when the video was uploaded; the tile takes its shape #}
+							<div class="video-gif-thumbnail{% if project.data.thumbnailShape %} video-gif-thumbnail--{{ project.data.thumbnailShape }}{% endif %}">
+								<img 
+									src="{{ project.data.thumbnail | url }}" 
+									alt="{{ project.data.title }} - Video Preview"
+									class="project-gif-thumbnail"
+									loading="{{ 'eager' if loop.first else 'lazy' }}"
+									width="100%" 
+									height="auto">
+							</div>
+						{% elif hasVideo and videoSrc %}
 							{# Show GIF thumbnail for video projects #}
 							<div class="video-gif-thumbnail">
 								{% set gifSrc = videoSrc | getVideoGif %}

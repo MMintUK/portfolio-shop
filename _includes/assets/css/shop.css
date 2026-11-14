@@ -1008,6 +1008,30 @@ body .product-container .product-content-column {
   background: #000;
 }
 
+/* Tiles for phone (portrait) and square videos keep the shape of the preview GIF */
+.video-gif-thumbnail--portrait {
+  padding-bottom: 177.78%; /* 9:16 */
+}
+
+.video-gif-thumbnail--square {
+  padding-bottom: 100%;
+}
+
+/* Project pages with a desktop and a phone version of a video show one of them */
+.video-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .video-desktop {
+    display: none;
+  }
+
+  .video-mobile {
+    display: block;
+  }
+}
+
 /* GIF Thumbnail Image */
 .project-gif-thumbnail {
   position: absolute;

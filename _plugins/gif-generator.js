@@ -10,6 +10,8 @@ module.exports = function(eleventyConfig) {
   const gifDuration = 4; // 4 second duration
   const gifFps = 12; // Lower FPS for smaller file size
   const gifWidth = 400; // Max width for reasonable file size
+  const gifColors = 128; // Limit color palette (256 max, 128 good balance)
+  const gifDither = 'bayer:bayer_scale=5'; // Bayer dithering (0-5, 5=best quality)
 
   // Ensure GIF directory exists
   if (!fs.existsSync(gifDir)) {
@@ -32,7 +34,8 @@ module.exports = function(eleventyConfig) {
   // Function to generate GIF from video
   function generateGIF(videoPath, gifPath) {
     try {
-      const command = `ffmpeg -ss ${gifStartTime} -t ${gifDuration} -i "${videoPath}" -vf "fps=${gifFps},scale=${gifWidth}:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" -y "${gifPath}"`;
+      // Optimized command with lossy compression and limited colors
+      const command = `ffmpeg -ss ${gifStartTime} -t ${gifDuration} -i "${videoPath}" -vf "fps=${gifFps},scale=${gifWidth}:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=${gifColors}:stats_mode=diff[p];[s1][p]paletteuse=dither=${gifDither}" -loop 0 -y "${gifPath}"`;
       
       console.log(`🎬 Generating GIF: ${path.basename(gifPath)}`);
       execSync(command, { stdio: 'pipe' });

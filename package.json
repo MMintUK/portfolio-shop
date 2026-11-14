@@ -3,6 +3,8 @@
   "version": "0.0.1",
   "description": "Halide is a new, minimalist, responsive portfolio website designed for photographers and still image creators",
   "scripts": {
+    "sync": "node scripts/sync-from-cms.js",
+    "prebuild": "rm -rf _site && node scripts/sync-from-cms.js",
     "build": "npx @11ty/eleventy",
     "watch": "npx @11ty/eleventy --watch",
     "serve": "npx @11ty/eleventy --serve --port=8099",

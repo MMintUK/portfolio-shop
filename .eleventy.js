@@ -16,6 +16,12 @@ const embedYouTube = require("eleventy-plugin-youtube-embed");
 
 module.exports = function(eleventyConfig) {
 
+  // Regenerate the server-side price list used by the checkout function
+  // (netlify/shop-catalogue.json) from products/*.md before every build
+  eleventyConfig.on("eleventy.before", () => {
+    require("./scripts/build-shop-catalogue.js").writeCatalogue();
+  });
+
   // Add GIF generator plugin
   eleventyConfig.addPlugin(require('./_plugins/gif-generator.js'));
 
@@ -204,6 +210,24 @@ module.exports = function(eleventyConfig) {
   // Date formatting (human readable)
   eleventyConfig.addFilter("dateFullYear", dateObj => {
     return DateTime.fromJSDate(dateObj).toFormat("yyyy");
+  });
+
+  // Date formatting (ISO 8601 for sitemap)
+  eleventyConfig.addFilter("dateISO", dateObj => {
+    return DateTime.fromJSDate(dateObj).toISO();
+  });
+
+  // Truncate a string to a given length
+  eleventyConfig.addFilter("truncate", (str, len) => {
+    if (!str) return '';
+    if (str.length <= len) return str;
+    return str.substring(0, len).trim() + '...';
+  });
+
+  // Strip HTML tags from a string
+  eleventyConfig.addFilter("striptags", str => {
+    if (!str) return '';
+    return String(str).replace(/<[^>]*>/g, '').replace(/\n/g, ' ').trim();
   });
 
   // base64 encode a string

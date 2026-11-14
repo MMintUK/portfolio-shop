@@ -1,0 +1,531 @@
+{
+  "huitzilopochtli-limited-edition": {
+    "file": "huitzilopochtli-painting.md",
+    "title": "HUITZILOPOCHTLI - LIMITED EDITION",
+    "sku": "HUITZILOPOCHTLI-PAINTING",
+    "price": 1000,
+    "basePrice": 1000,
+    "inStock": true,
+    "inventory": 7,
+    "category": "paintings",
+    "variants": []
+  },
+  "i-am-the-moon-original-painting": {
+    "file": "i-am-the-moon-painting.md",
+    "title": "I AM THE MOON - Original Painting",
+    "sku": "I-AM-THE-MOON-PAINTING",
+    "price": 1000,
+    "basePrice": 1000,
+    "inStock": false,
+    "inventory": 0,
+    "category": "paintings",
+    "variants": []
+  },
+  "ikaroa-or-print": {
+    "file": "ikaroa-print.md",
+    "title": "IKAROA | Print",
+    "sku": "IKAROA-PRINT",
+    "price": 70,
+    "basePrice": 70,
+    "inStock": true,
+    "inventory": -1,
+    "category": "prints",
+    "variants": [
+      {
+        "key": "size",
+        "name": "Size",
+        "type": "size",
+        "required": true,
+        "options": [
+          {
+            "value": "75cm x 50cm",
+            "label": "75cm x 50cm",
+            "price": 100,
+            "priceBySize": null,
+            "inStock": true
+          },
+          {
+            "value": "60cm x 40cm",
+            "label": "60cm x 40cm",
+            "price": 70,
+            "priceBySize": null,
+            "inStock": true
+          }
+        ]
+      },
+      {
+        "key": "frame",
+        "name": "Frame",
+        "type": "option",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Unframed",
+            "price": null,
+            "priceBySize": {
+              "75cm x 50cm": 100,
+              "60cm x 40cm": 70
+            },
+            "inStock": true
+          },
+          {
+            "value": "framed",
+            "label": "Framed",
+            "price": null,
+            "priceBySize": {
+              "75cm x 50cm": 300,
+              "60cm x 40cm": 250
+            },
+            "inStock": true
+          }
+        ]
+      }
+    ]
+  },
+  "into-the-forest-or-print": {
+    "file": "into-the-forest-or-print.md",
+    "title": "Into The Forest | Print",
+    "sku": "INTO-THE-FOREST-PRINT",
+    "price": 70,
+    "basePrice": 70,
+    "inStock": true,
+    "inventory": -1,
+    "category": "prints",
+    "variants": [
+      {
+        "key": "size",
+        "name": "Size",
+        "type": "size",
+        "required": true,
+        "options": [
+          {
+            "value": "A1 59cm x 84cm",
+            "label": "A1 59cm x 84cm",
+            "price": 100,
+            "priceBySize": null,
+            "inStock": true
+          },
+          {
+            "value": "A2 42cm x 59cm",
+            "label": "A2 42cm x 59cm",
+            "price": 70,
+            "priceBySize": null,
+            "inStock": true
+          }
+        ]
+      },
+      {
+        "key": "frame",
+        "name": "Frame",
+        "type": "option",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Unframed",
+            "price": null,
+            "priceBySize": {
+              "A1 59cm x 84cm": 100,
+              "A2 42cm x 59cm": 70
+            },
+            "inStock": true
+          },
+          {
+            "value": "framed",
+            "label": "Framed",
+            "price": null,
+            "priceBySize": {
+              "A1 59cm x 84cm": 300,
+              "A2 42cm x 59cm": 250
+            },
+            "inStock": true
+          }
+        ]
+      }
+    ]
+  },
+  "kim-jong-un-and-friends-or-print": {
+    "file": "kim-jong-un-and-friends-or-print.md",
+    "title": "KIM JONG UN & FRIENDS | Print",
+    "sku": "KIM-JONG-UN-PRINT",
+    "price": 70,
+    "basePrice": 70,
+    "inStock": true,
+    "inventory": -1,
+    "category": "prints",
+    "variants": [
+      {
+        "key": "size",
+        "name": "Size",
+        "type": "size",
+        "required": true,
+        "options": [
+          {
+            "value": "A1 59cm x 84cm",
+            "label": "A1 59cm x 84cm",
+            "price": 100,
+            "priceBySize": null,
+            "inStock": true
+          },
+          {
+            "value": "A2 42cm x 59cm",
+            "label": "A2 42cm x 59cm",
+            "price": 70,
+            "priceBySize": null,
+            "inStock": true
+          }
+        ]
+      },
+      {
+        "key": "frame",
+        "name": "Frame",
+        "type": "option",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Unframed",
+            "price": null,
+            "priceBySize": {
+              "A1 59cm x 84cm": 100,
+              "A2 42cm x 59cm": 70
+            },
+            "inStock": true
+          },
+          {
+            "value": "framed",
+            "label": "Framed",
+            "price": null,
+            "priceBySize": {
+              "A1 59cm x 84cm": 300,
+              "A2 42cm x 59cm": 250
+            },
+            "inStock": true
+          }
+        ]
+      }
+    ]
+  },
+  "monkey-terrorist-print": {
+    "file": "monkey-terrorist-print.md",
+    "title": "Monkey Terrorist Print",
+    "sku": "MONKEY-TERRORIST-PRINT",
+    "price": 70,
+    "basePrice": 70,
+    "inStock": true,
+    "inventory": -1,
+    "category": "prints",
+    "variants": [
+      {
+        "key": "size",
+        "name": "Size",
+        "type": "size",
+        "required": true,
+        "options": [
+          {
+            "value": "A1 84cm x 59cm",
+            "label": "A1 84cm x 59cm",
+            "price": 100,
+            "priceBySize": null,
+            "inStock": true
+          },
+          {
+            "value": "A2 59cm x 42cm",
+            "label": "A2 59cm x 42cm",
+            "price": 70,
+            "priceBySize": null,
+            "inStock": true
+          }
+        ]
+      },
+      {
+        "key": "frame",
+        "name": "Frame",
+        "type": "option",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Unframed",
+            "price": null,
+            "priceBySize": {
+              "A1 84cm x 59cm": 100,
+              "A2 59cm x 42cm": 70
+            },
+            "inStock": true
+          },
+          {
+            "value": "framed",
+            "label": "Framed",
+            "price": null,
+            "priceBySize": {
+              "A1 84cm x 59cm": 300,
+              "A2 59cm x 42cm": 250
+            },
+            "inStock": true
+          }
+        ]
+      }
+    ]
+  },
+  "neon-night-or-print": {
+    "file": "neon-night-or-print.md",
+    "title": "NEON NIGHT | Print",
+    "sku": "NEON-NIGHT-PRINT",
+    "price": 70,
+    "basePrice": 70,
+    "inStock": true,
+    "inventory": -1,
+    "category": "prints",
+    "variants": [
+      {
+        "key": "size",
+        "name": "Size",
+        "type": "size",
+        "required": true,
+        "options": [
+          {
+            "value": "75cm x 75cm",
+            "label": "75cm x 75cm",
+            "price": 100,
+            "priceBySize": null,
+            "inStock": true
+          },
+          {
+            "value": "50cm x 50cm",
+            "label": "50cm x 50cm",
+            "price": 70,
+            "priceBySize": null,
+            "inStock": true
+          }
+        ]
+      },
+      {
+        "key": "frame",
+        "name": "Frame",
+        "type": "option",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Unframed",
+            "price": null,
+            "priceBySize": {
+              "50cm x 50cm": 70,
+              "75cm x 75cm": 100
+            },
+            "inStock": true
+          },
+          {
+            "value": "framed",
+            "label": "Framed",
+            "price": null,
+            "priceBySize": {
+              "50cm x 50cm": 200,
+              "75cm x 75cm": 300
+            },
+            "inStock": true
+          }
+        ]
+      }
+    ]
+  },
+  "night-original-stencil-on-wood": {
+    "file": "night-painting.md",
+    "title": "NIGHT - Original Stencil on Wood",
+    "sku": "NIGHT-PAINTING",
+    "price": 1000,
+    "basePrice": 1000,
+    "inStock": true,
+    "inventory": 1,
+    "category": "paintings",
+    "variants": []
+  },
+  "spirals-01-aurora": {
+    "file": "spirals-01-aurora.md",
+    "title": "Spirals 01 - Aurora",
+    "sku": "SPIRALS-02-PRINT",
+    "price": 100,
+    "basePrice": 100,
+    "inStock": true,
+    "inventory": -1,
+    "category": "prints",
+    "variants": [
+      {
+        "key": "size",
+        "name": "Size",
+        "type": "size",
+        "required": true,
+        "options": [
+          {
+            "value": "75cm x 75cm",
+            "label": "75cm x 75cm",
+            "price": 150,
+            "priceBySize": null,
+            "inStock": true
+          },
+          {
+            "value": "50cm x 50cm",
+            "label": "50cm x 50cm",
+            "price": 100,
+            "priceBySize": null,
+            "inStock": true
+          }
+        ]
+      },
+      {
+        "key": "frame",
+        "name": "Frame",
+        "type": "option",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Unframed",
+            "price": null,
+            "priceBySize": {
+              "75cm x 75cm": 150,
+              "50cm x 50cm": 100
+            },
+            "inStock": true
+          },
+          {
+            "value": "framed",
+            "label": "Framed",
+            "price": null,
+            "priceBySize": {
+              "75cm x 75cm": 500,
+              "50cm x 50cm": 375
+            },
+            "inStock": true
+          }
+        ]
+      }
+    ]
+  },
+  "spirals-02-solstice": {
+    "file": "spirals-02-solstice.md",
+    "title": "Spirals 02 - Solstice",
+    "sku": "SPIRALS-01-PRINT",
+    "price": 70,
+    "basePrice": 70,
+    "inStock": true,
+    "inventory": -1,
+    "category": "prints",
+    "variants": [
+      {
+        "key": "size",
+        "name": "Size",
+        "type": "size",
+        "required": true,
+        "options": [
+          {
+            "value": "75cm x 75cm",
+            "label": "75cm x 75cm",
+            "price": 100,
+            "priceBySize": null,
+            "inStock": true
+          },
+          {
+            "value": "50cm x 50cm",
+            "label": "50cm x 50cm",
+            "price": 70,
+            "priceBySize": null,
+            "inStock": true
+          }
+        ]
+      },
+      {
+        "key": "frame",
+        "name": "Frame",
+        "type": "option",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Unframed",
+            "price": null,
+            "priceBySize": {
+              "75cm x 75cm": 100,
+              "50cm x 50cm": 70
+            },
+            "inStock": true
+          },
+          {
+            "value": "framed",
+            "label": "Framed",
+            "price": null,
+            "priceBySize": {
+              "75cm x 75cm": 300,
+              "50cm x 50cm": 200
+            },
+            "inStock": true
+          }
+        ]
+      }
+    ]
+  },
+  "vishnu-print": {
+    "file": "vishnu-print.md",
+    "title": "VISHNU Print",
+    "sku": "VISHNU-PRINT",
+    "price": 70,
+    "basePrice": 70,
+    "inStock": true,
+    "inventory": -1,
+    "category": "prints",
+    "variants": [
+      {
+        "key": "size",
+        "name": "Size",
+        "type": "size",
+        "required": true,
+        "options": [
+          {
+            "value": "A1 59cm x 84cm",
+            "label": "A1 59cm x 84cm",
+            "price": 100,
+            "priceBySize": null,
+            "inStock": true
+          },
+          {
+            "value": "A2 42cm x 59cm",
+            "label": "A2 42cm x 59cm",
+            "price": 70,
+            "priceBySize": null,
+            "inStock": true
+          }
+        ]
+      },
+      {
+        "key": "frame",
+        "name": "Frame",
+        "type": "option",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Unframed",
+            "price": null,
+            "priceBySize": {
+              "A1 59cm x 84cm": 100,
+              "A2 42cm x 59cm": 70
+            },
+            "inStock": true
+          },
+          {
+            "value": "framed",
+            "label": "Framed",
+            "price": null,
+            "priceBySize": {
+              "A1 59cm x 84cm": 300,
+              "A2 42cm x 59cm": 250
+            },
+            "inStock": true
+          }
+        ]
+      }
+    ]
+  }
+}
