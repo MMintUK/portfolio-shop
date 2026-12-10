@@ -130,16 +130,33 @@
   "creator": {
     "@id": "{{ settings.metadata.site_url }}#artist"
   },
-  "offers": {
-    "@type": "Offer",
-    "price": "{{ price }}",
-    "priceCurrency": "GBP",
-    "url": "{{ settings.metadata.site_url }}{{ page.url | replace("/", "", 1) }}",
-    "availability": "{% if inStock != false and inventory != 0 %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
-    "seller": {
-      "@id": "{{ settings.metadata.site_url }}#artist"
-    }
-  },
+{%- set productUrl = settings.metadata.site_url + (page.url | replace("/", "", 1)) -%}
+  {%- set offers = { title: title, sku: sku, variants: variants, price: price, basePrice: basePrice, inStock: inStock, inventory: inventory, images: images } | productOffers(productUrl) -%}
+  "offers": [
+    {%- for offer in offers %}
+    {
+      "@type": "Offer",
+      "sku": "{{ offer.id }}",
+      "name": {{ offer.title | dump | safe }},
+      "price": "{{ offer.price }}",
+      "priceCurrency": "GBP",
+      "url": {{ offer.link | dump | safe }},
+      "itemCondition": "https://schema.org/NewCondition",
+      "availability": "{% if offer.inStock %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "GB",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 14,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "merchantReturnLink": "{{ settings.metadata.site_url }}shipping-and-returns/"
+      },
+      "seller": {
+        "@id": "{{ settings.metadata.site_url }}#artist"
+      }
+    }{% if not loop.last %},{% endif %}
+    {%- endfor %}
+  ],
   "category": "{{ category or 'Art' }}"
 }
 </script>

@@ -18,6 +18,11 @@
   {# Stripe publishable key for client-side integration #}
   <meta name="stripe-publishable-key" content="{{ env.STRIPE_PUBLISHABLE_KEY or 'pk_test_add_your_key_here' }}">
 
+  {# Meta (Facebook / Instagram) domain verification: set META_DOMAIN_VERIFICATION in Netlify #}
+  {% if env.META_DOMAIN_VERIFICATION %}
+  <meta name="facebook-domain-verification" content="{{ env.META_DOMAIN_VERIFICATION }}">
+  {% endif %}
+
   {# Set the SVG favicon for browsers that support it #}
   <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
 

@@ -22,6 +22,21 @@ module.exports = function(eleventyConfig) {
     require("./scripts/build-shop-catalogue.js").writeCatalogue();
   });
 
+  // Write the Instagram / Facebook Shop catalogue feed (_site/meta-catalogue.csv)
+  // after every build. A feed problem is logged but never stops the site deploying.
+  eleventyConfig.on("eleventy.after", async () => {
+    try {
+      await require("./scripts/build-meta-feed.js").buildFeed();
+    } catch (err) {
+      console.warn("[meta-feed] feed not written:", err.message);
+    }
+  });
+
+  // One offer per combination of options (size, frame...) for product structured data
+  eleventyConfig.addFilter("productOffers", function(data, pageUrl) {
+    return require("./scripts/lib/meta-catalogue.js").productItems(data, pageUrl);
+  });
+
   // Add GIF generator plugin
   eleventyConfig.addPlugin(require('./_plugins/gif-generator.js'));
 

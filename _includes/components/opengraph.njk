@@ -12,10 +12,21 @@
   {% endif %}
 {% endif %}
 
+{% if layout == "layouts/product.njk" %}
+{# Product tags read by Meta (Facebook / Instagram) and Pinterest #}
+<meta property="og:type" content="product" data-helmet>
+<meta property="product:brand" content="MMINT" data-helmet>
+<meta property="product:condition" content="new" data-helmet>
+<meta property="product:price:amount" content="{{ basePrice or price }}" data-helmet>
+<meta property="product:price:currency" content="GBP" data-helmet>
+<meta property="product:availability" content="{% if inStock != false and inventory != 0 %}in stock{% else %}out of stock{% endif %}" data-helmet>
+{% if sku %}<meta property="product:retailer_item_id" content="{{ sku }}" data-helmet>{% endif %}
+{% else %}
 <meta property="og:type" content="website" data-helmet>
+{% endif %}
 <meta property="og:site_name" content="{{ settings.metadata.site_title }}" data-helmet>
 
-{% set pageURL = settings.metadata.site_url + page.url %}
+{% set pageURL = settings.metadata.site_url + (page.url | replace("/", "", 1)) %}
 <meta property="og:url" content="{{ pageURL }}" data-helmet>
 
 {# Twitter Card meta tags #}

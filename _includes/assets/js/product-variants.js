@@ -48,6 +48,30 @@ class ProductVariants {
   }
 
   initializeDefaultSelections() {
+    // Choices in the link come first, e.g. ?size=60cm+x+40cm&frame=framed
+    // (Instagram / Facebook Shop links open the product with that option chosen)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      params.forEach((value, name) => {
+        this.form.querySelectorAll('input[type="radio"]').forEach(radio => {
+          if (radio.name === name && radio.value === value && !radio.disabled) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+        this.form.querySelectorAll('select').forEach(select => {
+          if (select.name !== name) return;
+          const option = Array.from(select.options).find(o => o.value === value && !o.disabled);
+          if (option) {
+            select.value = value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+      });
+    } catch (e) {
+      console.warn('Could not read options from the link:', e);
+    }
+
     // Select the first radio button in each required group if none are selected
     const radioGroups = {};
     
