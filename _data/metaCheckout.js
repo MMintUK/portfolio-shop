@@ -16,14 +16,10 @@ module.exports = function () {
       for (const c of item.choices) {
         variants[c.key] = { value: c.value, price: c.price, priceBySize: c.priceBySize, inStock: c.inStock };
       }
-      const display = item.choices
-        .filter((c) => c.value !== "none")
-        .map((c) => `${c.key}: ${c.value}`)
-        .join(", ");
       items[item.id] = {
         productId,
         id: item.choices.length ? `${productId}-${item.choices.map((c) => c.value).join("-")}` : productId,
-        name: p.title + (display ? ` (${display})` : ""),
+        name: item.title, // must match the title in meta-catalogue.csv exactly (Meta checks it)
         price: item.price,
         variants: item.choices.length ? variants : undefined,
         inStock: item.inStock,
