@@ -102,6 +102,14 @@ function productItems(product, pageUrl) {
       link: query ? `${pageUrl}?${query}` : pageUrl,
       image: imageFor(product, combo),
       size: sizeChoice ? sizeChoice.option.label || sizeChoice.option.value : null,
+      // The chosen options in the shape the site cart stores (see product-variants.js)
+      choices: combo.map(({ group, option }) => ({
+        key: slug(group.name || "option"),
+        value: String(option.value),
+        price: option.priceBySize ? 0 : Number(option.price) || 0,
+        priceBySize: option.priceBySize || null,
+        inStock: option.inStock !== false,
+      })),
     };
   });
 }

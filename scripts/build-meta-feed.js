@@ -112,17 +112,27 @@ async function jpegFor(src) {
   return url;
 }
 
+// Products that go in the feed (and can be bought through a Meta checkout link)
+function feedProducts() {
+  return readProducts().filter(({ data: p }) => {
+    if (p.draft || p.permalink === false || !p.permalink || !p.title) return false;
+    // A sold original will never come back: leave it out of the shop entirely.
+    if (p.edition === "original" && (p.inStock === false || p.inventory === 0)) return false;
+    return true;
+  });
+}
+
+function pageUrlFor(p) {
+  return `${SITE_URL}${p.permalink.startsWith("/") ? "" : "/"}${p.permalink}`;
+}
+
 async function buildFeed() {
   if (process.env.META_FEED_SKIP === "1") return;
   const rows = [];
   let products = 0;
 
-  for (const { data: p, body } of readProducts()) {
-    if (p.draft || p.permalink === false || !p.permalink || !p.title) continue;
-    // A sold original will never come back: leave it out of the shop entirely.
-    if (p.edition === "original" && (p.inStock === false || p.inventory === 0)) continue;
-
-    const pageUrl = `${SITE_URL}${p.permalink.startsWith("/") ? "" : "/"}${p.permalink}`;
+  for (const { data: p, body } of feedProducts()) {
+    const pageUrl = pageUrlFor(p);
     const description = describe(p, body);
     const ukOnly = p.ukOnly === true || p.shipping === "uk-only";
     const shipping = (ukOnly ? ["GB"] : SHIP_COUNTRIES)
@@ -173,7 +183,7 @@ async function buildFeed() {
   console.log(`[meta-feed] wrote meta-catalogue.csv: ${rows.length} items from ${products} products, ${[...converted.values()].filter(Boolean).length} JPEGs`);
 }
 
-module.exports = { buildFeed };
+module.exports = { buildFeed, feedProducts, pageUrlFor };
 
 if (require.main === module) {
   buildFeed().catch((err) => {

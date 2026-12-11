@@ -1,0 +1,84 @@
+---
+layout: layouts/base.njk
+title: Checkout
+permalink: /checkout/
+eleventyExcludeFromCollections: true
+seo:
+  no_index: true
+---
+{# Checkout link for Instagram and Facebook Shop (Meta Commerce Manager > Settings > Build checkout URL).
+   Meta sends buyers here as /checkout/?products=<id>:<qty>,<id>:<qty>&coupon=<code>
+   using the ids from meta-catalogue.csv. This page fills the basket and opens it. #}
+<main class="page cart-page">
+  <h1>Checkout</h1>
+  <p id="meta-checkout-status">Getting your basket ready&hellip;</p>
+  <noscript><p>Please turn on JavaScript to check out, or email <a href="mailto:info@mmint.uk">info@mmint.uk</a>.</p></noscript>
+</main>
+
+<script type="application/json" id="meta-checkout-items">{{ metaCheckout | dump | safe }}</script>
+<script>
+(function () {
+  var MAX_QTY = 10;
+  var status = document.getElementById('meta-checkout-status');
+  var catalogue = {};
+  try { catalogue = JSON.parse(document.getElementById('meta-checkout-items').textContent); } catch (e) {}
+
+  var params = new URLSearchParams(window.location.search);
+  var raw = params.get('products') || '';
+  var coupon = (params.get('coupon') || '').trim();
+  var notices = [];
+  var basket = [];
+
+  raw.split(',').forEach(function (entry) {
+    entry = entry.trim();
+    if (!entry) return;
+    var cut = entry.lastIndexOf(':');
+    var id = (cut > -1 ? entry.slice(0, cut) : entry).trim();
+    var qty = cut > -1 ? parseInt(entry.slice(cut + 1), 10) : 1;
+    if (!isFinite(qty) || qty < 1) qty = 1;
+    var item = catalogue[id] || catalogue[id.toUpperCase()];
+    if (!item) {
+      notices.push('One item from Instagram (' + id + ') is no longer available, so it was not added.');
+      return;
+    }
+    if (!item.inStock) {
+      notices.push(item.name + ' is sold out, so it was not added.');
+      return;
+    }
+    if (qty > MAX_QTY) {
+      notices.push('You can buy up to ' + MAX_QTY + ' of ' + item.name + ' in one order.');
+      qty = MAX_QTY;
+    }
+    var existing = basket.filter(function (b) { return b.id === item.id; })[0];
+    if (existing) {
+      existing.quantity = Math.min(MAX_QTY, existing.quantity + qty);
+    } else {
+      var line = { productId: item.productId, id: item.id, name: item.name, price: item.price, quantity: qty };
+      if (item.variants) line.variants = item.variants;
+      basket.push(line);
+    }
+  });
+
+  if (coupon) {
+    notices.push('The discount code "' + coupon + '" is not valid on this site, so no discount has been applied.');
+  }
+
+  if (raw && basket.length === 0) {
+    status.textContent = notices.join(' ') || 'Sorry, those items are no longer available.';
+    var back = document.createElement('p');
+    back.innerHTML = '<a href="/shop/" class="btn-continue">Continue shopping</a>';
+    status.parentNode.appendChild(back);
+    return;
+  }
+
+  // The basket now holds exactly what was chosen on Instagram / Facebook
+  if (basket.length) localStorage.setItem('shopping-cart', JSON.stringify(basket));
+  if (notices.length) sessionStorage.setItem('shop-notice', notices.join(' '));
+
+  // Keep tracking parameters (utm_*, fbclid, cart_origin) on the basket page
+  params.delete('products');
+  params.delete('coupon');
+  var rest = params.toString();
+  window.location.replace('/cart/' + (rest ? '?' + rest : ''));
+})();
+</script>

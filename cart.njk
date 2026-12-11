@@ -6,6 +6,7 @@ permalink: /cart/
 
 <main class="page cart-page">
   <h1>Shopping Cart</h1>
+  <p id="shop-notice" class="shop-notice" style="display: none;"></p>
   
   <div id="cart-container">
     <div id="cart-items">
@@ -33,5 +34,13 @@ permalink: /cart/
 </main>
 
 <script>
-// Cart functionality will be added here
+// Messages left by /checkout/ (e.g. an Instagram item that has sold out)
+(function () {
+  var text = sessionStorage.getItem('shop-notice');
+  if (!text) return;
+  sessionStorage.removeItem('shop-notice');
+  var el = document.getElementById('shop-notice');
+  el.textContent = text;
+  el.style.display = 'block';
+})();
 </script>
