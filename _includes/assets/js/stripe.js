@@ -1,4 +1,5 @@
 // Stripe Integration for Shopping Cart
+const ADMIN_URL = 'https://admin.mmint.uk';
 class StripeCheckout {
   constructor() {
     this.stripe = null;
@@ -49,32 +50,51 @@ class StripeCheckout {
   }
 
   async createCheckoutSession(cartItems) {
-    if (!this.stripe) {
-      throw new Error('Stripe not initialized');
-    }
+    // The admin (admin.mmint.uk) prices the basket, records the order, holds stock
+    // for one-off pieces and returns a Stripe Checkout link. Its Stripe webhook then
+    // marks the order paid and reduces stock.
+    const items = cartItems.map((item) => ({
+      productId: item.productId,
+      id: item.id,
+      quantity: item.quantity,
+      variants: item.variants,
+    }));
 
+    let response = null;
     try {
-      // In a real application, you would send cart items to your backend
-      // Your backend would create a Stripe Checkout Session and return the session ID
-      const response = await this.createCheckoutSessionOnBackend(cartItems);
-      
-      if (response.sessionId) {
-        // Redirect to Stripe Checkout
-        const { error } = await this.stripe.redirectToCheckout({
-          sessionId: response.sessionId
-        });
-
-        if (error) {
-          console.error('Stripe checkout error:', error);
-          throw error;
-        }
-      } else {
-        throw new Error('Failed to create checkout session');
-      }
-    } catch (error) {
-      console.error('Checkout error:', error);
-      throw error;
+      response = await fetch(`${ADMIN_URL}/api/shop/checkout`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items }),
+      });
+    } catch (networkError) {
+      console.warn('Admin checkout unreachable, using the backup checkout:', networkError);
     }
+
+    if (response && response.ok) {
+      const data = await response.json();
+      if (data && data.url) {
+        window.location.href = data.url;
+        return;
+      }
+    } else if (response && response.status === 400) {
+      // A real problem with the basket (sold out, missing option...): tell the buyer
+      let message = 'Please check your basket and try again.';
+      try { message = (await response.json()).error || message; } catch (e) {}
+      throw new Error(message);
+    } else if (response) {
+      console.warn('Admin checkout answered', response.status, '- using the backup checkout');
+    }
+
+    // Backup: the older Netlify checkout. Takes payment but does not record the
+    // order in the admin, so it is only used if the admin is down.
+    if (!this.stripe) {
+      throw new Error('Checkout is unavailable right now. Please try again in a moment.');
+    }
+    const backup = await this.createCheckoutSessionOnBackend(cartItems);
+    if (!backup.sessionId) throw new Error('Failed to create checkout session');
+    const { error } = await this.stripe.redirectToCheckout({ sessionId: backup.sessionId });
+    if (error) throw error;
   }
 
   async createCheckoutSessionOnBackend(cartItems) {

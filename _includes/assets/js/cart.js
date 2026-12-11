@@ -184,7 +184,7 @@ class ShoppingCart {
 
     try {
       // Use Stripe Checkout if available
-      if (window.stripeCheckout && window.stripeCheckout.stripe) {
+      if (window.stripeCheckout) {
         await window.stripeCheckout.createCheckoutSession(this.items);
       } else {
         // Fallback for development - show order summary
