@@ -60,12 +60,16 @@ class StripeCheckout {
       variants: item.variants,
     }));
 
+    // Unticked by default; only a ticked box counts as consent to marketing emails
+    const optIn = document.getElementById('marketing-optin');
+    const optedIn = Boolean(optIn && optIn.checked);
+
     let response = null;
     try {
       response = await fetch(`${ADMIN_URL}/api/shop/checkout`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, marketingOptIn: optedIn }),
       });
     } catch (networkError) {
       console.warn('Admin checkout unreachable, using the backup checkout:', networkError);
