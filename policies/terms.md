@@ -4,11 +4,11 @@ permalink: /terms/
 description: The terms that apply when you buy from the MMINT shop.
 footerOrder: 3
 ---
-*Last updated: December 2026*
+*Last updated: 12 December 2026*
 
 ## Who we are
 
-This shop is run by Robert Green, trading as MMINT. Email: [info@mmint.uk](mailto:info@mmint.uk). Postal address: available on request by email.
+This shop is run by Robert Green, trading as MMINT. Email: [info@mmint.uk](mailto:info@mmint.uk). Postal address: Flat 2, Alexander Court, 1 St Andrew's Square, Surbiton, KT6 4EA, United Kingdom.
 
 ## Your order
 
